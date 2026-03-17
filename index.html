@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Online Voting Portal</title>
+
+<style>
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.card{
+background:white;
+padding:40px;
+width:380px;
+border-radius:12px;
+box-shadow:0 20px 40px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+h2{
+margin-bottom:20px;
+}
+
+input{
+width:90%;
+padding:12px;
+margin:10px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+width:95%;
+padding:12px;
+background:#4CAF50;
+border:none;
+color:white;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#2f855a;
+}
+
+.admin{
+display:block;
+margin-top:15px;
+color:#0077ff;
+text-decoration:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Election Login</h2>
+
+<input type="text" id="name" placeholder="Enter Full Name">
+
+<input type="text" id="id" placeholder="Enter Student ID">
+
+<button onclick="login()">Proceed to Voting</button>
+
+<a class="admin" href="admin.html">Admin Panel</a>
+
+</div>
+
+<script>
+
+function login(){
+
+let name=document.getElementById("name").value.trim();
+let id=document.getElementById("id").value.trim();
+
+let namePattern=/^[A-Za-z ]+$/;
+let idPattern=/^[A-Za-z0-9]+$/;
+
+if(name==""||id==""){
+alert("Enter all details");
+return;
+}
+
+if(!namePattern.test(name)){
+alert("Name must contain letters only");
+return;
+}
+
+if(!idPattern.test(id)){
+alert("Student ID must contain letters or numbers");
+return;
+}
+
+let voted=JSON.parse(localStorage.getItem("voted"))||[];
+
+if(voted.includes(id)){
+alert("You already voted!");
+return;
+}
+
+sessionStorage.setItem("student",id);
+
+window.location="vote.html";
+
+}
+
+</script>
+
+</body>
+</html>

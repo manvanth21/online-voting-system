@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Election Results</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:#1e3c72;
+background:linear-gradient(#2a5298,#1e3c72);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.card{
+background:white;
+padding:40px;
+width:500px;
+border-radius:10px;
+text-align:center;
+}
+
+input{
+padding:10px;
+width:80%;
+margin:10px;
+}
+
+button{
+padding:12px 20px;
+background:#007bff;
+color:white;
+border:none;
+border-radius:6px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Admin Dashboard</h2>
+
+<input type="password" id="pass" placeholder="Enter Password">
+
+<button onclick="show()">View Results</button>
+
+<canvas id="chart"></canvas>
+
+<h3 id="winner"></h3>
+
+</div>
+
+<script>
+
+function show(){
+
+let pass=document.getElementById("pass").value;
+
+if(pass!="admin123"){
+alert("Wrong password");
+return;
+}
+
+let votes=JSON.parse(localStorage.getItem("votes"));
+
+if(!votes){
+alert("No votes yet");
+return;
+}
+
+let data=[votes.A,votes.B,votes.C];
+
+new Chart(document.getElementById("chart"),{
+type:'bar',
+data:{
+labels:["Candidate A","Candidate B","Candidate C"],
+datasets:[{
+label:"Votes",
+data:data
+}]
+}
+});
+
+let max=Math.max(...data);
+
+let winnerIndex=data.indexOf(max);
+
+let winner=["Candidate A","Candidate B","Candidate C"][winnerIndex];
+
+document.getElementById("winner").innerHTML="Winner: "+winner;
+
+}
+
+</script>
+
+</body>
+</html>

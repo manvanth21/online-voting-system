@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Vote</title>
+
+<style>
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:#f4f6f9;
+margin:0;
+padding:30px;
+text-align:center;
+}
+
+.container{
+max-width:700px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.candidates{
+display:flex;
+justify-content:space-around;
+margin-top:20px;
+}
+
+.card{
+border:1px solid #ddd;
+border-radius:8px;
+padding:10px;
+width:150px;
+}
+
+.card img{
+width:100%;
+border-radius:8px;
+}
+
+button{
+margin-top:20px;
+padding:12px 20px;
+background:#28a745;
+border:none;
+color:white;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+}
+
+video{
+margin-top:20px;
+width:300px;
+border-radius:10px;
+}
+
+canvas{
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Vote for Your Candidate</h2>
+
+<div class="candidates">
+
+<div class="card">
+<img src="images/candidate1.jpg">
+<label>
+<input type="radio" name="candidate" value="A">
+Candidate A
+</label>
+</div>
+
+<div class="card">
+<img src="images/candidate2.jpg">
+<label>
+<input type="radio" name="candidate" value="B">
+Candidate B
+</label>
+</div>
+
+<div class="card">
+<img src="images/candidate3.jpg">
+<label>
+<input type="radio" name="candidate" value="C">
+Candidate C
+</label>
+</div>
+
+</div>
+
+<h3>Identity Verification</h3>
+
+<video id="video" autoplay></video>
+<br>
+<button onclick="capture()">Capture Photo</button>
+
+<canvas id="canvas"></canvas>
+
+<br>
+
+<button onclick="submitVote()">Submit Vote</button>
+
+</div>
+
+<script>
+
+let student=sessionStorage.getItem("student");
+
+if(!student){
+alert("Login first");
+window.location="index.html";
+}
+
+navigator.mediaDevices.getUserMedia({video:true})
+.then(stream=>{
+document.getElementById("video").srcObject=stream;
+});
+
+function capture(){
+
+let video=document.getElementById("video");
+let canvas=document.getElementById("canvas");
+
+canvas.width=video.videoWidth;
+canvas.height=video.videoHeight;
+
+let ctx=canvas.getContext("2d");
+
+ctx.drawImage(video,0,0);
+
+alert("Photo captured successfully");
+
+}
+
+if(!localStorage.getItem("votes")){
+localStorage.setItem("votes",JSON.stringify({A:0,B:0,C:0}));
+}
+
+function submitVote(){
+
+let candidate=document.querySelector('input[name="candidate"]:checked');
+
+if(!candidate){
+alert("Please select candidate");
+return;
+}
+
+let votes=JSON.parse(localStorage.getItem("votes"));
+
+votes[candidate.value]++;
+
+localStorage.setItem("votes",JSON.stringify(votes));
+
+let voted=JSON.parse(localStorage.getItem("voted"))||[];
+
+voted.push(student);
+
+localStorage.setItem("voted",JSON.stringify(voted));
+
+alert("Vote recorded successfully");
+
+window.location="index.html";
+
+}
+
+</script>
+
+</body>
+</html>
